@@ -29,7 +29,9 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build mod (${{ matrix.folder }})
-        run: ./gradlew build
+        run: |
+          chmod +x gradlew
+          ./gradlew build
       - name: Upload built jars (${{ matrix.folder }})
         uses: actions/upload-artifact@v6
         with:
