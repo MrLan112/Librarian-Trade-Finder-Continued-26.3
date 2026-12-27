@@ -1,61 +1,58 @@
 # Librarian Trade Finder Continued
 
-**A fork of [Librarian Trade Finder](https://github.com/Greeenman999/LibrarianTradeFinder) by Greenman999.**
+A fork of [Librarian Trade Finder](https://github.com/Greeenman999/LibrarianTradeFinder) by Greenman999, maintained and ported by **Mr_Lan123**.
 
-This fork is maintained and ported to Minecraft Java Edition **26.3** by **Mr_Lan123**. It is not the original project.
+This repository keeps each Minecraft port in its own folder:
 
-**Modification notice:** this fork was modified by Mr_Lan123 on **2026-10-30**. See [FORK_NOTICE.md](FORK_NOTICE.md) for the upstream revision and attribution.
+| Folder | Minecraft versions | Mod version | Jar |
+| --- | --- | --- | --- |
+| [`26.3/`](26.3/) | 26.3 | `2.6.1+26.3` | `librarian-trade-finder-continued-2.6.1+26.3.jar` |
+| [`26.4-26.4.1/`](26.4-26.4.1/) | **26.4 and 26.4.1** (one jar) | `2.6.2+26.4-26.4.1` | `librarian-trade-finder-continued-2.6.2+26.4-26.4.1.jar` |
 
-Original project: [GitHub](https://github.com/Greeenman999/LibrarianTradeFinder) · [Modrinth](https://modrinth.com/mod/librarian-trade-finder)
+## One jar for 26.4 and 26.4.1
 
-## Features retained from the original mod
+The `26.4-26.4.1` build produces a single jar that works on both Minecraft **26.4** and **26.4.1**:
+
+- Compiled against Minecraft `26.4` (non-obfuscated Loom pipeline) with Fabric API `0.169.4+26.4`.
+- `fabric.mod.json` declares `"minecraft": ">=26.4 <=26.4.1"`.
+- All Minecraft / Fabric API members referenced by the mod were checked against both the 26.4 and 26.4.1 runtimes.
+
+## Features
 
 - Search for selected enchanted-book trades from a librarian villager.
 - Select a lectern and librarian automatically or manually.
 - Configure target enchantments, minimum level and maximum emerald price.
-- Start or stop search using keybindings or `/tradefinder` commands.
+- Start or stop search using keybindings or `/tradefinder` (`/tf`) commands.
 - Optional legit mode, slow mode, axe durability protection and return-to-villager option.
 - English, Russian, German and Simplified Chinese translations.
 
-## Minecraft 26.3 port notes
+## Building
 
-The port updates the project to the 26.3 toolchain and relevant client APIs:
+Each folder is a self-contained Gradle project using Java 25:
 
-- Uses SDL-backed vanilla `InputConstants` key codes instead of GLFW constants.
-- Uses the `Gui` screen API (`minecraft.gui.setScreen` / `minecraft.gui.screen`).
-- Uses the 26.3 HUD location for overlay messages.
-- Replaces the removed `ServerboundSwingPacket` with `ServerboundPunchPacket` and the 26.3 swing-animation API.
-- Replaces the removed `AxeItem` class with the data-driven `#minecraft:axes` item tag (`ItemStack.typeHolder().is(ItemTags.AXES)`) for axe durability protection.
-- Registers the key category with `KeyMapping.Category.register`, as required by the 26.3 key-mapping API.
-- Notifies Minecraft's text-input manager when custom EditBox focus changes, as required by the SDL input backend.
-- Updates Gradle, Loom, Fabric Loader and Fabric API dependencies for 26.3.
-- Renders screen widgets through the public `Screen.children()` API instead of accessing the private `Screen.renderables` field.
-- Uses `Vec3.atCenterOf(BlockPos)` because `BlockPos.getCenter()` is not present in the 26.3 mappings used by this project.
+```powershell
+# Minecraft 26.3
+cd 26.3
+.\gradlew.bat build
 
-## Build in IntelliJ IDEA
+# Minecraft 26.4 - 26.4.1
+cd ..\26.4-26.4.1
+.\gradlew.bat build
+```
 
-1. Install a **64-bit JDK 25**.
-2. Open this project folder (the folder containing `settings.gradle`) in IntelliJ IDEA.
-3. Set **Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JVM** to JDK 25.
-4. Allow Gradle to sync. The wrapper downloads Gradle 9.8.2 automatically.
-5. Run the Gradle task **Tasks → build → build**, or run `gradlew.bat build` in the project root.
-6. The mod jar is written to `build/libs/`. Minecraft 26.3 uses the non-obfuscated Loom pipeline, so the build does not run the old `remapJar` task.
+The built jars are written to `build/libs/` of the respective folder. On Linux/macOS use `./gradlew build`.
 
-## Version/toolchain
+GitHub Actions builds both folders through the matrix in [`.github/workflows/build.yml`](.github/workflows/build.yml).
 
-- Minecraft: `26.3`
-- Java: `25`
-- Fabric Loader: `0.20.1`
-- Fabric Loom: `1.19-SNAPSHOT`
-- Fabric API: `0.165.0+26.3`
-- Mod Menu (optional compile-only API): `21.0.0`
-- Gradle Wrapper: `9.8.2`
+## Port notes
+
+- [26.3/README.md](26.3/README.md) and [26.3/BUILD-FIXES.md](26.3/BUILD-FIXES.md) — Minecraft 26.3 port.
+- [26.4-26.4.1/README.md](26.4-26.4.1/README.md) and [26.4-26.4.1/BUILD-FIXES.md](26.4-26.4.1/BUILD-FIXES.md) — Minecraft 26.4–26.4.1 port.
 
 ## Credits and license
 
 - Original mod author: **Greenman999**.
 - Fork author / maintainer: **Mr_Lan123**.
-- Original repository and original work remain credited above.
-- This fork retains the original **GNU General Public License v3.0 (GPL-3.0)**. See `LICENSE`.
+- This fork retains the original **GNU General Public License v3.0 (GPL-3.0)**. See [`LICENSE`](LICENSE).
 
 This repository is a modified fork and must not be presented as the original Librarian Trade Finder.

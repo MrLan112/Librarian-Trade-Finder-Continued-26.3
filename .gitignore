@@ -1,6 +1,18 @@
+# Gradle / build output
 .gradle/
 build/
 out/
+
+# Local dev runs
 run/
+
+# IDE
 .idea/
 *.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

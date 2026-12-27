@@ -7,6 +7,17 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - folder: 26.3
+            artifact: librarian-trade-finder-continued-26.3
+          - folder: 26.4-26.4.1
+            artifact: librarian-trade-finder-continued-26.4-26.4.1
+    defaults:
+      run:
+        working-directory: ${{ matrix.folder }}
     steps:
       - name: Check out source
         uses: actions/checkout@v6
@@ -17,10 +28,10 @@ jobs:
           java-version: '25'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
-      - name: Build mod
+      - name: Build mod (${{ matrix.folder }})
         run: ./gradlew build
-      - name: Upload built jars
+      - name: Upload built jars (${{ matrix.folder }})
         uses: actions/upload-artifact@v6
         with:
-          name: librarian-trade-finder-continued-26.3
-          path: build/libs/*.jar
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.folder }}/build/libs/*.jar
